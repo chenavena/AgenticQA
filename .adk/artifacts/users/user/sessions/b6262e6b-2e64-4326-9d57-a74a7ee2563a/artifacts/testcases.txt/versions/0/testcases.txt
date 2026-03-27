@@ -1,0 +1,129 @@
+TEST CASES FOR "THE INTERNET" WEB APPLICATION
+
+TC-G-01: Verify Home Page Links
+Description: Ensure all links on the home page lead to the correct example pages.
+Requirement: FR-G-01
+Steps:
+1. Navigate to https://the-internet.herokuapp.com/
+2. Click on "Checkboxes".
+Expected: Page /checkboxes loads.
+
+TC-CB-01: Verify Checkbox Selection
+Description: Ensure checkboxes can be checked and unchecked.
+Requirement: FR-CB-01, FR-CB-02
+Steps:
+1. Navigate to /checkboxes.
+2. Click on checkbox 1.
+Expected: Checkbox 1 is checked.
+
+TC-FA-01: Successful Login
+Description: Verify login with valid credentials (tomsmith / SuperSecretPassword!).
+Requirement: FR-FA-01, FR-FA-02
+Steps:
+1. Navigate to /login.
+2. Enter "tomsmith" in Username.
+3. Enter "SuperSecretPassword!" in Password.
+4. Click Login.
+Expected: Redirects to /secure with a success message.
+
+TC-FA-02: Unsuccessful Login
+Description: Verify login error with invalid credentials.
+Requirement: FR-FA-03
+Steps:
+1. Navigate to /login.
+2. Enter "wronguser" and "wrongpass".
+3. Click Login.
+Expected: Error message "Your username is invalid!" (or similar) appears.
+
+TC-DD-01: Dropdown Selection
+Description: Select an option from the dropdown.
+Requirement: FR-DD-01, FR-DD-02
+Steps:
+1. Navigate to /dropdown.
+2. Select "Option 1".
+Expected: "Option 1" is selected in the dropdown.
+
+TC-JA-01: Trigger JavaScript Alert
+Description: Click button to show JS alert.
+Requirement: FR-JA-01, FR-JA-02
+Steps:
+1. Navigate to /javascript_alerts.
+2. Click "Click for JS Alert".
+Expected: Browser alert appears. Click OK. Result text says "You successfully clicked an alert".
+
+TC-UP-01: File Upload
+Description: Upload a file from the system.
+Requirement: FR-UP-01, FR-UP-02
+Steps:
+1. Navigate to /upload.
+2. Choose a file.
+3. Click Upload.
+Expected: Page displays "File Uploaded!".
+
+TC-TB-01: Verify Table Data
+Description: Ensure table 1 renders correctly with expected data.
+Requirement: FR-TB-01
+Steps:
+1. Navigate to /tables.
+2. Locate row with Last Name "Smith".
+Expected: First Name is "John", Due is "$50.00".
+
+TC-NM-01: Notification Message Change
+Description: Verify notification message changes on click.
+Requirement: FR-NM-01, FR-NM-02
+Steps:
+1. Navigate to /notification_message_rendered.
+2. Click "Click here to load a new message" multiple times.
+Expected: Notification text updates.
+
+TC-EA-01: Entry Ad Display and Close
+Description: Verify ad appears and can be closed.
+Requirement: FR-EA-01, FR-EA-02
+Steps:
+1. Navigate to /entry_ad.
+2. Verify modal ad is visible.
+3. Click "Close".
+Expected: Modal disappears.
+
+TC-HV-01: Reveal User Info on Hover
+Description: Verify hidden info is shown when hovering over image.
+Requirement: FR-HV-01, FR-HV-02
+Steps:
+1. Navigate to /hovers.
+2. Hover over the first user image.
+Expected: Text "name: user1" and link "View profile" become visible.
+
+TC-TY-01: Check for Typos
+Description: Observe text for randomized typos.
+Requirement: FR-TY-01
+Steps:
+1. Navigate to /typos.
+2. Refresh the page several times.
+Expected: Text "Sometimes you'll see a typo, other times you won,t" varies between "won't" and "won,t".
+
+TC-ARE-01: Add and Remove Elements
+Description: Add elements dynamically and then remove them.
+Requirement: FR-ARE-01, FR-ARE-02, FR-ARE-03
+Steps:
+1. Navigate to /add_remove_elements/.
+2. Click "Add Element" 3 times.
+3. Verify 3 "Delete" buttons appear.
+4. Click the first "Delete" button.
+Expected: One button is removed, leaving 2.
+
+TC-GL-01: Geolocation Access
+Description: Verify "Where am I?" button functionality.
+Requirement: FR-GL-01, FR-GL-02
+Steps:
+1. Navigate to /geolocation.
+2. Click "Where am I?".
+3. Allow location access in browser.
+Expected: Latitude and Longitude are displayed on the page.
+
+TC-HS-01: Horizontal Slider
+Description: Move slider and verify value update.
+Requirement: FR-HS-01, FR-HS-02
+Steps:
+1. Navigate to /horizontal_slider.
+2. Drag slider to the middle or use arrow keys.
+Expected: Displayed value (e.g., 2.5) updates to match slider position.

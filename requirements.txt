@@ -1,0 +1,5 @@
+google-adk
+chromadb
+langchain
+langchain-community
+pypdf

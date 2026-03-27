@@ -1,0 +1,406 @@
+Test Case ID: TC-001
+- Title: Verify Home Page Examples List
+- Objective: Verify that the home page displays the heading and a list of links to all available examples.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/
+    2. Check for heading "Welcome to the-internet"
+    3. Check for subheading "Available Examples"
+    4. Verify that a list of links is displayed
+- Expected Result: Heading, subheading, and a list of clickable links are correctly displayed.
+
+Test Case ID: TC-002
+- Title: Verify Global Footer Attribution
+- Objective: Verify that example pages contain the "Powered by Elemental Selenium" footer.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/checkboxes
+    2. Scroll to the bottom of the page
+    3. Verify the presence of text "Powered by Elemental Selenium"
+- Expected Result: The footer text is present at the bottom of the page.
+
+Test Case ID: TC-003
+- Title: Verify Checkbox Rendering and Toggling
+- Objective: Verify that two checkboxes are displayed and can be toggled.
+- Preconditions: Navigate to /checkboxes
+- Steps:
+    1. Verify that "checkbox 1" and "checkbox 2" are present.
+    2. Click on "checkbox 1" to change its state.
+    3. Click on "checkbox 2" to change its state.
+- Expected Result: Checkboxes are displayed and their checked state changes upon clicking.
+
+Test Case ID: TC-004
+- Title: Verify Successful Login
+- Objective: Verify that a user can login with valid credentials.
+- Preconditions: Navigate to /login
+- Steps:
+    1. Enter "tomsmith" in the Username field.
+    2. Enter "SuperSecretPassword!" in the Password field.
+    3. Click the "Login" button.
+- Expected Result: User is redirected to the secure area page showing a success message.
+
+Test Case ID: TC-005
+- Title: Verify Login Failure with Invalid Credentials
+- Objective: Verify that an error message is shown for invalid credentials.
+- Preconditions: Navigate to /login
+- Steps:
+    1. Enter "invalidUser" in the Username field.
+    2. Enter "invalidPassword" in the Password field.
+    3. Click the "Login" button.
+- Expected Result: An error message is displayed and the user remains on the login page.
+
+Test Case ID: TC-006
+- Title: Verify Dropdown Selection
+- Objective: Verify that an option can be selected from the dropdown list.
+- Preconditions: Navigate to /dropdown
+- Steps:
+    1. Click on the dropdown menu.
+    2. Select "Option 1".
+    3. Verify the selection.
+    4. Select "Option 2".
+    5. Verify the selection.
+- Expected Result: The selected option is correctly displayed as the active selection.
+
+Test Case ID: TC-007
+- Title: Verify Dynamic Controls - Remove/Add Checkbox
+- Objective: Verify that a checkbox can be removed and added back asynchronously.
+- Preconditions: Navigate to /dynamic_controls
+- Steps:
+    1. Click the "Remove" button.
+    2. Wait for the checkbox to disappear and the message "It's gone!" to appear.
+    3. Click the "Add" button.
+    4. Wait for the checkbox to reappear and the message "It's back!" to appear.
+- Expected Result: The checkbox is removed and added back following the button clicks.
+
+Test Case ID: TC-008
+- Title: Verify Dynamic Controls - Enable/Disable Input
+- Objective: Verify that an input field can be enabled and disabled asynchronously.
+- Preconditions: Navigate to /dynamic_controls
+- Steps:
+    1. Click the "Enable" button.
+    2. Wait for the input field to be enabled and the message "It's enabled!" to appear.
+    3. Click the "Disable" button.
+    4. Wait for the input field to be disabled and the message "It's disabled!" to appear.
+- Expected Result: The input field toggles between enabled and disabled states.
+
+Test Case ID: TC-009
+- Title: Verify Dynamic Loading - Element Hidden
+- Objective: Verify that a hidden element is revealed after clicking start.
+- Preconditions: Navigate to /dynamic_loading/1
+- Steps:
+    1. Click the "Start" button.
+    2. Wait for the loading bar to finish.
+    3. Verify that the text "Hello World!" is displayed.
+- Expected Result: The text "Hello World!" appears after the loading process.
+
+Test Case ID: TC-010
+- Title: Verify Dynamic Loading - Element Rendered After
+- Objective: Verify that an element is rendered in the DOM after clicking start.
+- Preconditions: Navigate to /dynamic_loading/2
+- Steps:
+    1. Click the "Start" button.
+    2. Wait for the loading bar to finish.
+    3. Verify that the text "Hello World!" is displayed.
+- Expected Result: The text "Hello World!" appears after the loading process.
+
+Test Case ID: TC-011
+- Title: Verify File Upload
+- Objective: Verify that a file can be selected and uploaded.
+- Preconditions: Navigate to /upload
+- Steps:
+    1. Choose a file from the local system using the file input.
+    2. Click the "Upload" button.
+- Expected Result: The page displays a "File Uploaded!" confirmation and the name of the uploaded file.
+
+Test Case ID: TC-012
+- Title: Verify JavaScript Alert
+- Objective: Verify that the JS Alert is triggered and result is displayed.
+- Preconditions: Navigate to /javascript_alerts
+- Steps:
+    1. Click the "Click for JS Alert" button.
+    2. Accept the browser alert.
+    3. Verify the result text says "You successfully clicked an alert".
+- Expected Result: Alert is handled and result message is correct.
+
+Test Case ID: TC-013
+- Title: Verify JavaScript Confirm
+- Objective: Verify that the JS Confirm is triggered and handling OK/Cancel updates the result.
+- Preconditions: Navigate to /javascript_alerts
+- Steps:
+    1. Click the "Click for JS Confirm" button.
+    2. Click "OK" on the browser confirm dialog.
+    3. Verify the result text says "You clicked: Ok".
+    4. Click the "Click for JS Confirm" button again.
+    5. Click "Cancel" on the browser confirm dialog.
+    6. Verify the result text says "You clicked: Cancel".
+- Expected Result: Confirm dialog is handled and result message reflects the action.
+
+Test Case ID: TC-014
+- Title: Verify JavaScript Prompt
+- Objective: Verify that the JS Prompt is triggered and entered text is displayed in the result.
+- Preconditions: Navigate to /javascript_alerts
+- Steps:
+    1. Click the "Click for JS Prompt" button.
+    2. Enter "Hello World" in the browser prompt.
+    3. Click "OK".
+    4. Verify the result text says "You entered: Hello World".
+- Expected Result: Prompt text is correctly captured and displayed.
+
+Test Case ID: TC-015
+- Title: Verify Drag and Drop
+- Objective: Verify that element A can be dragged to element B.
+- Preconditions: Navigate to /drag_and_drop
+- Steps:
+    1. Drag element A and drop it onto element B.
+- Expected Result: Elements A and B swap positions or headers.
+
+Test Case ID: TC-016
+- Title: Verify Data Tables Rendering and Content
+- Objective: Verify that data tables are displayed with correct headers and sample data.
+- Preconditions: Navigate to /tables
+- Steps:
+    1. Verify table 1 and table 2 exist.
+    2. Check for column headers: Last Name, First Name, Due, Web Site, Action.
+    3. Verify presence of data row for "Smith".
+- Expected Result: Tables are rendered correctly with the specified columns and data.
+
+Test Case ID: TC-017
+- Title: Verify Notification Messages
+- Objective: Verify that a new notification message is loaded on click.
+- Preconditions: Navigate to /notification_message_rendered
+- Steps:
+    1. Click the "Click here to load a new message" link.
+    2. Verify that a notification message appears at the top.
+    3. Click the link again.
+    4. Verify the message is still present (potentially with different text).
+- Expected Result: Notification messages are displayed and updated upon interaction.
+
+Test Case ID: TC-018
+- Title: Verify Entry Ad Modal
+- Objective: Verify that an ad modal appears on load and can be closed.
+- Preconditions: Navigate to /entry_ad
+- Steps:
+    1. Wait for the modal to appear.
+    2. Click the "Close" button on the modal.
+    3. Refresh the page.
+    4. Verify the modal does not reappear.
+- Expected Result: Modal shows initially, closes on click, and remains closed on refresh.
+
+Test Case ID: TC-019
+- Title: Verify Typos - Random Behavior
+- Objective: Observe that typos may or may not appear on page load.
+- Preconditions: Navigate to /typos
+- Steps:
+    1. Record the text displayed.
+    2. Refresh the page.
+    3. Compare the text.
+- Expected Result: The text may change between loads to include/exclude typos (e.g., "won,t").
+
+Test Case ID: TC-020
+- Title: Verify Add/Remove Elements
+- Objective: Verify that elements can be added and subsequently removed.
+- Preconditions: Navigate to /add_remove_elements/
+- Steps:
+    1. Click the "Add Element" button 3 times.
+    2. Verify that 3 "Delete" buttons are displayed.
+    3. Click the first "Delete" button.
+    4. Verify that 2 "Delete" buttons remain.
+- Expected Result: Elements are added and removed dynamically.
+
+Test Case ID: TC-021
+- Title: Verify Disappearing Elements
+- Objective: Observe elements appearing or disappearing on refresh.
+- Preconditions: Navigate to /disappearing_elements
+- Steps:
+    1. Count the number of menu items.
+    2. Refresh the page several times.
+    3. Observe if the "Gallery" item or others appear/disappear.
+- Expected Result: The number of menu items changes across refreshes.
+
+Test Case ID: TC-022
+- Title: Verify Hovers to Reveal Information
+- Objective: Verify that additional info is shown when hovering over user images.
+- Preconditions: Navigate to /hovers
+- Steps:
+    1. Hover over the first user image.
+    2. Verify text "name: user1" and "View profile" link appear.
+    3. Move mouse away and verify info is hidden.
+- Expected Result: User information is revealed only on hover.
+
+Test Case ID: TC-023
+- Title: Verify A/B Test Page Rendering
+- Objective: Verify the A/B test page content.
+- Preconditions: Navigate to /abtest
+- Steps:
+    1. Verify the heading is "A/B Test Control" or "No A/B Test".
+    2. Verify the description text exists.
+- Expected Result: Page loads with A/B testing description.
+
+Test Case ID: TC-024
+- Title: Verify Dynamic Content Refresh
+- Objective: Verify that content changes on refresh.
+- Preconditions: Navigate to /dynamic_content
+- Steps:
+    1. Observe the images and text in the 3 rows.
+    2. Refresh the page.
+    3. Verify that at least some content in the rows has changed.
+- Expected Result: Images and text are updated on each refresh.
+
+Test Case ID: TC-025
+- Title: Verify Dynamic Content Static Mode
+- Objective: Verify that content remains static when the parameter is set.
+- Preconditions: Navigate to /dynamic_content?with_content=static
+- Steps:
+    1. Observe the content.
+    2. Refresh the page.
+    3. Verify the content remains identical.
+- Expected Result: Content does not change when static mode is active.
+
+Test Case ID: TC-026
+- Title: Verify Status Codes Links
+- Objective: Verify that status code links are present.
+- Preconditions: Navigate to /status_codes
+- Steps:
+    1. Verify links for 200, 301, 404, and 500 exist.
+    2. Click on "200".
+    3. Verify redirection to /status_codes/200 and text "This page returned a 200 status code".
+- Expected Result: Status code pages are accessible and display correct info.
+
+Test Case ID: TC-027
+- Title: Verify Numeric Inputs
+- Objective: Verify that only numbers can be entered/changed in the input field.
+- Preconditions: Navigate to /inputs
+- Steps:
+    1. Enter "123" in the input field.
+    2. Use the keyboard arrow keys to increment/decrement.
+    3. Verify the value updates.
+- Expected Result: Input field accepts and manipulates numeric values.
+
+Test Case ID: TC-028
+- Title: Verify Horizontal Slider
+- Objective: Verify the slider value updates as it moves.
+- Preconditions: Navigate to /horizontal_slider
+- Steps:
+    1. Move the slider using the mouse or arrow keys.
+    2. Verify the number displayed next to the slider updates (e.g., from 0 to 2.5).
+- Expected Result: The displayed value matches the slider's position.
+
+Test Case ID: TC-029
+- Title: Verify Context Menu Alert
+- Objective: Verify right-clicking triggers a custom alert.
+- Preconditions: Navigate to /context_menu
+- Steps:
+    1. Right-click inside the designated hot-spot box.
+    2. Verify a browser alert with text "You selected a context menu" appears.
+- Expected Result: Custom context menu action triggers the alert.
+
+Test Case ID: TC-030
+- Title: Verify Challenging DOM Table and Buttons
+- Objective: Verify the presence of complex elements and buttons.
+- Preconditions: Navigate to /challenging_dom
+- Steps:
+    1. Verify three buttons (blue, red, green) are present on the left.
+    2. Verify the table contains data rows.
+    3. Verify the canvas element is present.
+- Expected Result: Elements are rendered correctly.
+
+Test Case ID: TC-031
+- Title: Verify Exit Intent Modal
+- Objective: Verify modal appears when mouse leaves the viewport.
+- Preconditions: Navigate to /exit_intent
+- Steps:
+    1. Move the mouse pointer out of the browser viewport (towards the top).
+    2. Verify the modal window appears.
+    3. Close the modal.
+- Expected Result: Modal is triggered by exit intent.
+
+Test Case ID: TC-032
+- Title: Verify JQuery UI Menu Interaction
+- Objective: Verify navigation through nested menus.
+- Preconditions: Navigate to /jqueryui/menu
+- Steps:
+    1. Hover over "Enabled".
+    2. Hover over "Downloads".
+    3. Verify "PDF", "CSV", "Excel" items are visible.
+- Expected Result: Nested menu items are revealed on hover.
+
+Test Case ID: TC-033
+- Title: Verify JavaScript Error on Page Load
+- Objective: Verify that a JS error occurs on load.
+- Preconditions: Navigate to /javascript_error
+- Steps:
+    1. Load the page.
+    2. Check the browser console or internal state for an error: "Cannot read property 'xyz' of undefined".
+- Expected Result: An intentional JavaScript error is present.
+
+Test Case ID: TC-034
+- Title: Verify Large and Deep DOM
+- Objective: Verify that the large DOM table renders.
+- Preconditions: Navigate to /large
+- Steps:
+    1. Verify the "Large & Deep DOM" heading.
+    2. Locate a deep element (e.g., row 50, column 50).
+- Expected Result: The large table is fully rendered.
+
+Test Case ID: TC-035
+- Title: Verify Infinite Scroll
+- Objective: Verify more content is loaded as the user scrolls.
+- Preconditions: Navigate to /infinite_scroll
+- Steps:
+    1. Scroll to the bottom of the page.
+    2. Verify new paragraphs of text are added.
+- Expected Result: Content loads infinitely upon scrolling.
+
+Test Case ID: TC-036
+- Title: Verify File Download
+- Objective: Verify that file links initiate downloads.
+- Preconditions: Navigate to /download
+- Steps:
+    1. Click on a file link (e.g., "some-file.txt").
+- Expected Result: The browser initiates a download for the file.
+
+Test Case ID: TC-037
+- Title: Verify Forgot Password Form
+- Objective: Verify email submission.
+- Preconditions: Navigate to /forgot_password
+- Steps:
+    1. Enter an email address.
+    2. Click "Retrieve password".
+- Expected Result: The request is processed (result may vary based on server).
+
+Test Case ID: TC-038
+- Title: Verify Geolocation Display
+- Objective: Verify coordinates are displayed after clicking the button.
+- Preconditions: Navigate to /geolocation
+- Steps:
+    1. Click the "Where am I?" button.
+    2. Allow location access if prompted.
+    3. Verify Latitude and Longitude values are displayed.
+- Expected Result: Current location coordinates are shown on the page.
+
+Test Case ID: TC-039
+- Title: Verify Floating Menu Persistence
+- Objective: Verify the menu remains at the top during scroll.
+- Preconditions: Navigate to /floating_menu
+- Steps:
+    1. Scroll down the page.
+    2. Verify the menu bar remains visible at the top of the viewport.
+- Expected Result: Menu stays fixed during scrolling.
+
+Test Case ID: TC-040
+- Title: Verify Shadow DOM Text
+- Objective: Verify that text inside shadow DOM is rendered.
+- Preconditions: Navigate to /shadowdom
+- Steps:
+    1. Verify the text "My default text" is present.
+    2. Verify the list items "Let's have some different text!" are present.
+- Expected Result: Text from shadow DOM is visible.
+
+Test Case ID: TC-041
+- Title: Verify Multiple Windows
+- Objective: Verify a new window is opened.
+- Preconditions: Navigate to /windows
+- Steps:
+    1. Click the "Click Here" link.
+    2. Verify a new window/tab opens with the text "New Window".
+- Expected Result: A new window is successfully opened.

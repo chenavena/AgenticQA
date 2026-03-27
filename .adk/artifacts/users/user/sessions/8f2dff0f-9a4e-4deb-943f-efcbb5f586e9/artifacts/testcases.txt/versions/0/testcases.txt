@@ -1,0 +1,290 @@
+Test Case ID: TC-001
+- Title: Home Page - Available Examples List
+- Objective: Verify that the home page displays the list of example links correctly.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/
+- Expected Result: The page displays the heading "Welcome to the-internet" and a list of links matching the names of the available examples.
+
+Test Case ID: TC-002
+- Title: Global Footer Attribution
+- Objective: Verify that the global footer is present on example pages.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/checkboxes
+    2. Scroll to the bottom of the page.
+- Expected Result: The footer contains the text "Powered by Elemental Selenium".
+
+Test Case ID: TC-003
+- Title: Checkboxes - Rendering and Toggling
+- Objective: Verify that two checkboxes are rendered and can be toggled.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/checkboxes
+    2. Identify "checkbox 1" and "checkbox 2".
+    3. Click on "checkbox 1".
+    4. Click on "checkbox 2".
+- Expected Result: Both checkboxes are displayed. Clicking them toggles their checked/unchecked state.
+
+Test Case ID: TC-004
+- Title: Form Authentication - Successful Login
+- Objective: Verify successful login with valid credentials.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login
+    2. Enter "tomsmith" in the Username field.
+    3. Enter "SuperSecretPassword!" in the Password field.
+    4. Click "Login".
+- Expected Result: The user is redirected to the secure area page (/secure), and a success message is displayed.
+
+Test Case ID: TC-005
+- Title: Form Authentication - Invalid Credentials
+- Objective: Verify error handling for incorrect login information.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login
+    2. Enter "invalidUser" in the Username field.
+    3. Enter "invalidPassword" in the Password field.
+    4. Click "Login".
+- Expected Result: The user remains on the login page, and an error message indicating wrong information is displayed.
+
+Test Case ID: TC-006
+- Title: Dropdown - Option Selection
+- Objective: Verify that the dropdown allows selecting different options.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dropdown
+    2. Select "Option 1" from the dropdown list.
+    3. Select "Option 2" from the dropdown list.
+- Expected Result: The dropdown reflects the selected option correctly.
+
+Test Case ID: TC-007
+- Title: File Upload - Successful Upload
+- Objective: Verify that a file can be selected and uploaded.
+- Preconditions: A dummy file exists on the local system.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/upload
+    2. Use the file input to select a file from the system.
+    3. Click the "Upload" button.
+- Expected Result: The page updates or navigates to show a "File Uploaded!" confirmation and the name of the uploaded file.
+
+Test Case ID: TC-008
+- Title: JavaScript Alerts - Basic Alert
+- Objective: Verify the trigger and dismissal of a basic JS Alert.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts
+    2. Click the "Click for JS Alert" button.
+    3. Accept the browser alert dialog.
+- Expected Result: A JS alert appears. After dismissal, the Result label shows "You successfully clicked an alert".
+
+Test Case ID: TC-009
+- Title: JavaScript Alerts - Confirm Dialog (Accept)
+- Objective: Verify the trigger and acceptance of a JS Confirm dialog.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts
+    2. Click the "Click for JS Confirm" button.
+    3. Accept the browser confirm dialog (OK).
+- Expected Result: A JS confirm dialog appears. After clicking OK, the Result label shows "You clicked: Ok".
+
+Test Case ID: TC-010
+- Title: JavaScript Alerts - Confirm Dialog (Cancel)
+- Objective: Verify the dismissal (Cancel) of a JS Confirm dialog.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts
+    2. Click the "Click for JS Confirm" button.
+    3. Cancel the browser confirm dialog.
+- Expected Result: After clicking Cancel, the Result label shows "You clicked: Cancel".
+
+Test Case ID: TC-011
+- Title: JavaScript Alerts - Prompt Dialog
+- Objective: Verify the input into a JS Prompt dialog.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts
+    2. Click the "Click for JS Prompt" button.
+    3. Enter "Hello World" into the prompt.
+    4. Click OK.
+- Expected Result: After clicking OK, the Result label shows "You entered: Hello World".
+
+Test Case ID: TC-012
+- Title: Data Tables - Display and Content
+- Objective: Verify that the sortable data tables render with correct columns and data.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/tables
+- Expected Result: Two tables are displayed with columns: Last Name, First Name, Due, Web Site, Action.
+
+Test Case ID: TC-013
+- Title: Notification Messages - Randomized Content
+- Objective: Verify that clicking the link loads a new notification message.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/notification_message_rendered
+    2. Click the link "Click here to load a new message".
+    3. Repeat the click multiple times.
+- Expected Result: A notification message appears above the heading, and its content may change on subsequent clicks.
+
+Test Case ID: TC-014
+- Title: Entry Ad - Close and Persist
+- Objective: Verify the ad modal can be closed and does not reappear on reload.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/entry_ad
+    2. Wait for the modal to appear.
+    3. Click the "Close" button on the modal.
+    4. Refresh the page.
+- Expected Result: The modal is dismissed. Upon refresh, the modal does not reappear.
+
+Test Case ID: TC-015
+- Title: Add/Remove Elements - Functionality
+- Objective: Verify adding and removing buttons dynamically.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/
+    2. Click the "Add Element" button.
+    3. Click the newly appeared "Delete" button.
+- Expected Result: Clicking "Add Element" adds a "Delete" button. Clicking "Delete" removes it.
+
+Test Case ID: TC-016
+- Title: Hovers - Reveal User Info
+- Objective: Verify that hovering over user images reveals additional details.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/hovers
+    2. Hover over the first user image.
+- Expected Result: Details such as "name: user1" and "View profile" become visible.
+
+Test Case ID: TC-017
+- Title: Inputs - Numeric Entry
+- Objective: Verify that the numeric input field accepts numbers.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/inputs
+    2. Type "123" into the input field.
+- Expected Result: The input field contains "123".
+
+Test Case ID: TC-018
+- Title: Horizontal Slider - Value Update
+- Objective: Verify that moving the slider updates the displayed value.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/horizontal_slider
+    2. Adjust the slider using the mouse or keyboard arrows.
+- Expected Result: The value displayed next to the slider updates to reflect the new position.
+
+Test Case ID: TC-019
+- Title: Context Menu - Trigger Alert
+- Objective: Verify that right-clicking in the specific area triggers an alert.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/context_menu
+    2. Right-click inside the dashed box.
+    3. Verify the browser context menu contains "the-internet" (or note that the app triggers the alert automatically upon context menu event).
+- Expected Result: A JavaScript alert is triggered.
+
+Test Case ID: TC-020
+- Title: Multiple Windows - Open New Tab
+- Objective: Verify that clicking the link opens a new browser window/tab.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/windows
+    2. Click the "Click Here" link.
+- Expected Result: A new browser window or tab opens with the heading "New Window".
+
+Test Case ID: TC-021
+- Title: Dynamic Controls - Async Checkbox Removal/Add
+- Objective: Verify asynchronous removal and addition of a checkbox.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dynamic_controls
+    2. Click the "Remove" button.
+    3. Wait for the message "It's gone!".
+    4. Click the "Add" button.
+    5. Wait for the message "It's back!".
+- Expected Result: The checkbox disappears and then reappears after the respective waits.
+
+Test Case ID: TC-022
+- Title: Dynamic Controls - Async Input Enable/Disable
+- Objective: Verify asynchronous enabling and disabling of an input field.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dynamic_controls
+    2. Click the "Enable" button.
+    3. Wait for the message "It's enabled!".
+    4. Click the "Disable" button.
+    5. Wait for the message "It's disabled!".
+- Expected Result: The input field becomes editable and then non-editable.
+
+Test Case ID: TC-023
+- Title: Frames - iFrame Text Entry
+- Objective: Verify interacting with an iFrame's content.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/iframe
+    2. Switch context to the iframe.
+    3. Clear the existing text and type "Hello iFrame".
+- Expected Result: The text inside the iframe is updated to "Hello iFrame".
+
+Test Case ID: TC-024
+- Title: Shadow DOM - Text Presence
+- Objective: Verify that text inside Shadow DOM is rendered.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/shadowdom
+- Expected Result: The text "My default text" or "Let's have some different text!" is present on the page.
+
+Test Case ID: TC-025
+- Title: Geolocation - Coordinates Display
+- Objective: Verify that clicking the button retrieves latitude and longitude.
+- Preconditions: Browser location permission granted.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/geolocation
+    2. Click the "Where am I?" button.
+- Expected Result: Latitude and Longitude values are displayed on the page.
+
+Test Case ID: TC-026
+- Title: Status Codes - 404 Verification
+- Objective: Verify the behavior of a 404 status code link.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/status_codes
+    2. Click on the "404" link.
+- Expected Result: The page displays that it returned a 404 status code.
+
+Test Case ID: TC-027
+- Title: Infinite Scroll - Content Loading
+- Objective: Verify that scrolling down loads more content.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/infinite_scroll
+    2. Scroll to the bottom of the page.
+- Expected Result: Additional paragraphs are loaded and displayed.
+
+Test Case ID: TC-028
+- Title: Forgot Password - Form Submission
+- Objective: Verify the password retrieval form rendering and submission.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/forgot_password
+    2. Enter a valid email address.
+    3. Click "Retrieve password".
+- Expected Result: The form is submitted (detailed response depends on server implementation, but page should transition).
+
+Test Case ID: TC-029
+- Title: Large & Deep DOM - Performance/Presence
+- Objective: Verify the presence of deeply nested elements.
+- Preconditions: None
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/large
+- Expected Result: The page displays a large table and nested divs (e.g., item 50.50).
+
+Test Case ID: TC-030
+- Title: JavaScript Error - On Load Detection
+- Objective: Verify the presence of a JS error on page load.
+- Preconditions: Console monitoring enabled.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_error
+- Expected Result: A JavaScript error (e.g., "Cannot read property 'xyz' of undefined") is thrown on page load.

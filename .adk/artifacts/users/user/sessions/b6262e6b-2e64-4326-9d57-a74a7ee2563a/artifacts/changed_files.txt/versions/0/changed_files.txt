@@ -1,0 +1,4 @@
+package.json
+playwright.config.ts
+resources/test-file.txt
+tests/the-internet.spec.ts

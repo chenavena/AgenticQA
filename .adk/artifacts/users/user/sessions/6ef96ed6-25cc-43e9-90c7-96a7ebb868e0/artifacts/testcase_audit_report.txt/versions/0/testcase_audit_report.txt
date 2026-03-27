@@ -1,0 +1,41 @@
+# Test Case Audit Report - Gap Analysis
+
+## Overview
+This report evaluates the coverage and accuracy of the generated test cases (TC-001 to TC-068) against the Software Requirements Specification (SRS) for "The Internet" demo site.
+
+## 1. Functional Requirements Coverage
+Most functional requirements (FR) are covered by at least one test case.
+
+### Missing/Incomplete Functional Coverage:
+- **FR-FP-02 (Forgot Password Submission)**: Requirement states "Submitting the form shall attempt to retrieve a password". TC-050 only covers rendering. No test case covers the submission action.
+- **FR-DDP-01 (Drag and Drop Action)**: TC-017 only verifies rendering. Requirement 3.3.8 implies functionality ("drag-and-drop region... suggest drag-and-drop functionality"), and section 5.3 mentions "drag and drop behavior". No test case performs the actual drag-and-drop interaction.
+
+## 2. Non-Functional Requirements (NFR) Coverage
+NFRs are generally underserved by the current test suite:
+- **Performance (NFR-P-01, NFR-P-03)**: No test cases specifically measure or assert rendering times within "reasonable time frames" or verify that dynamic content reloads "immediately".
+- **Usability/UX (NFR-UX-01 to NFR-UX-03)**: No test cases verify the "minimalistic", "neutral color usage", or "uncluttered" aesthetic described in the SRS.
+- **Maintainability (NFR-M-02)**: While many TCs use direct URLs, there is no explicit validation that all pages are directly addressable as independent fixtures.
+
+## 3. Edge Cases and Negative Scenarios (Section 5)
+Several specific scenarios outlined in the SRS are missing:
+
+- **Section 5.2 - Forgot Password**: Missing test cases for "Empty email field" and "Invalid email format".
+- **Section 5.2 - Inputs**: Missing test case for "Non-numeric characters entered into the numeric field".
+- **Section 5.2 - File Upload**: Missing test case for "Uploading large files or unsupported formats".
+- **Section 5.3 - JavaScript Alerts**: Missing test case for "Multiple rapid clicks on alert buttons".
+- **Section 5.3 - Context Menu**: Missing test cases for "Right-click outside the specified box" and "Ignoring the alert".
+- **Section 5.3 - Horizontal Slider**: Missing test case for "Repeated movement beyond extremes" (clamping behavior).
+- **Section 5.4 - Large & Deep DOM**: Missing test case for "Slow rendering or heavy scroll response" (ensuring responsiveness).
+- **Section 5.4 - Infinite Scroll**: Missing negative test case for "Scrolling beyond available content".
+- **Section 5.4 - Floating Menu**: Missing edge case for "Very fast scrolling" impact on menu attachment.
+- **Section 5.5 - Geolocation**: Missing test case for "Location services temporarily unavailable".
+- **Section 5.5 - Windows**: Missing edge case for "Pop-up blockers enabled".
+
+## 4. Accuracy and Logic Gaps
+- **TC-013 (File Upload Action)**: The expected result mentions "updates the page to show completion", but the SRS (Section 7) explicitly excludes specifying "exact result text after uploading". The test case should be more flexible or align with the SRS's stated uncertainty.
+- **TC-019 (Row Actions)**: The SRS (FR-TB-02) notes that resulting behavior is not constrained. TC-019 correctly only verifies rendering, but it might be worth noting that "Action" functionality is not testable per SRS limits.
+
+## Conclusion
+The current test suite provides good coverage of basic rendering and positive functional flows. However, it lacks depth in negative testing, performance/UX verification, and specific edge cases explicitly defined in Section 5 of the SRS.
+
+**Status: NEEDS_REFINEMENT**

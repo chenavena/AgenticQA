@@ -1,0 +1,1227 @@
+Test Case ID: TC-001
+- Title: Verify Home Page Examples List Rendering
+- Objective: To ensure the home page displays the correct heading, subheading, and a list of clickable example links.
+- Preconditions: User accesses the base URL: https://the-internet.herokuapp.com/.
+- Steps:
+    1. Navigate to the base URL: https://the-internet.herokuapp.com/.
+- Expected Result:
+    - The page displays a heading “Welcome to the-internet”.
+    - The page displays a subheading “Available Examples”.
+    - The page presents a vertical list of example names, each rendered as a hyperlink.
+    - Each hyperlink text matches the example name (e.g., “Checkboxes”, “File Upload”, “Typos”).
+
+Test Case ID: TC-002
+- Title: Verify Global Footer Attribution
+- Objective: To ensure that most example pages display the consistent "Powered by Elemental Selenium" footer.
+- Preconditions: User navigates to an example page (e.g., /checkboxes).
+- Steps:
+    1. Navigate to an example page, for instance, https://the-internet.herokuapp.com/checkboxes.
+    2. Scroll to the bottom of the page.
+- Expected Result:
+    - The page displays a footer containing the text “Powered by Elemental Selenium”.
+
+Test Case ID: TC-003
+- Title: Verify Checkboxes Rendering on /checkboxes page
+- Objective: To ensure two checkboxes with labels "checkbox 1" and "checkbox 2" are displayed on the /checkboxes page.
+- Preconditions: User navigates to /checkboxes.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/checkboxes.
+- Expected Result:
+    - The page displays at least two checkbox input controls.
+    - The checkboxes are labeled "checkbox 1" and "checkbox 2" or equivalent nearby text.
+
+Test Case ID: TC-004
+- Title: Verify Checkbox State Toggle on /checkboxes page
+- Objective: To ensure users can toggle the checked/unchecked state of checkboxes.
+- Preconditions: /checkboxes page is loaded and at least one checkbox is visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/checkboxes.
+    2. Click on "checkbox 1".
+- Expected Result:
+    - "checkbox 1" toggles its state (if unchecked, it becomes checked; if checked, it becomes unchecked).
+
+Test Case ID: TC-005
+- Title: Verify Checkbox State Toggle (Second Checkbox)
+- Objective: To ensure users can toggle the checked/unchecked state of the second checkbox.
+- Preconditions: /checkboxes page is loaded and "checkbox 2" is visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/checkboxes.
+    2. Click on "checkbox 2".
+- Expected Result:
+    - "checkbox 2" toggles its state (if unchecked, it becomes checked; if checked, it becomes unchecked).
+
+Test Case ID: TC-006
+- Title: Verify Login Form Rendering
+- Objective: To ensure the login page displays the username field, password field, and a login button.
+- Preconditions: User navigates to /login.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login.
+- Expected Result:
+    - The page displays a heading indicating it is a “Login Page”.
+    - The page displays an input field labeled “Username”.
+    - The page displays an input field labeled “Password”.
+    - The page displays a “Login” button.
+
+Test Case ID: TC-007
+- Title: Successful Login with Valid Credentials
+- Objective: To verify that valid credentials grant access to the secure area.
+- Preconditions: /login page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login.
+    2. Enter “tomsmith” in the Username field.
+    3. Enter “SuperSecretPassword!” in the Password field.
+    4. Click the “Login” button.
+- Expected Result:
+    - The system navigates to a “secure area” page (e.g., via URL change /secure or equivalent)..
+    - The secure area page indicates successful login.
+    - No error message is displayed.
+
+Test Case ID: TC-008
+- Title: Error Handling - Invalid Username
+- Objective: To verify that an error message is displayed and navigation to the secure area is prevented when an invalid username is provided.
+- Preconditions: /login page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login.
+    2. Enter “wronguser” in the Username field.
+    3. Enter “SuperSecretPassword!” in the Password field.
+    4. Click the “Login” button.
+- Expected Result:
+    - The system displays an error message indicating that the information is wrong.
+    - The system does not navigate to the secure area page.
+
+Test Case ID: TC-009
+- Title: Error Handling - Invalid Password
+- Objective: To verify that an error message is displayed and navigation to the secure area is prevented when an invalid password is provided.
+- Preconditions: /login page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login.
+    2. Enter “tomsmith” in the Username field.
+    3. Enter “wrongpassword” in the Password field.
+    4. Click the “Login” button.
+- Expected Result:
+    - The system displays an error message indicating that the information is wrong.
+    - The system does not navigate to the secure area page.
+
+Test Case ID: TC-010
+- Title: Error Handling - Invalid Username and Password
+- Objective: To verify that an error message is displayed and navigation to the secure area is prevented when both username and password are invalid.
+- Preconditions: /login page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login.
+    2. Enter “wronguser” in the Username field.
+    3. Enter “wrongpassword” in the Password field.
+    4. Click the “Login” button.
+- Expected Result:
+    - The system displays an error message indicating that the information is wrong.
+    - The system does not navigate to the secure area page.
+
+Test Case ID: TC-011
+- Title: Error Handling - Empty Username and Valid Password (Edge Case)
+- Objective: To verify error handling when the username field is left empty.
+- Preconditions: /login page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login.
+    2. Leave the Username field empty.
+    3. Enter “SuperSecretPassword!” in the Password field.
+    4. Click the “Login” button.
+- Expected Result:
+    - The system displays an error message indicating that the information is wrong (as per general invalid credentials handling).
+    - The system does not navigate to the secure area page.
+
+Test Case ID: TC-012
+- Title: Error Handling - Valid Username and Empty Password (Edge Case)
+- Objective: To verify error handling when the password field is left empty.
+- Preconditions: /login page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login.
+    2. Enter “tomsmith” in the Username field.
+    3. Leave the Password field empty.
+    4. Click the “Login” button.
+- Expected Result:
+    - The system displays an error message indicating that the information is wrong (as per general invalid credentials handling).
+    - The system does not navigate to the secure area page.
+
+Test Case ID: TC-013
+- Title: Error Handling - Empty Username and Empty Password (Edge Case)
+- Objective: To verify error handling when both username and password fields are left empty.
+- Preconditions: /login page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/login.
+    2. Leave the Username field empty.
+    3. Leave the Password field empty.
+    4. Click the “Login” button.
+- Expected Result:
+    - The system displays an error message indicating that the information is wrong (as per general invalid credentials handling).
+    - The system does not navigate to the secure area page.
+
+Test Case ID: TC-014
+- Title: Verify Dropdown List Rendering
+- Objective: To ensure the dropdown list with default prompt and options is displayed.
+- Preconditions: User navigates to /dropdown.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dropdown.
+- Expected Result:
+    - The page displays a descriptive heading “Dropdown List”.
+    - The page presents a dropdown (select element) with a default prompt “Please select an option” or equivalent text selected.
+    - The dropdown includes “Option 1” and “Option 2” as selectable options.
+
+Test Case ID: TC-015
+- Title: Select Option 1 from Dropdown List
+- Objective: To verify that selecting "Option 1" updates the dropdown's visible selection.
+- Preconditions: /dropdown page is loaded, dropdown visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dropdown.
+    2. Click the dropdown.
+    3. Select “Option 1”.
+- Expected Result:
+    - The dropdown’s visible selection updates to show “Option 1”.
+
+Test Case ID: TC-016
+- Title: Select Option 2 from Dropdown List
+- Objective: To verify that selecting "Option 2" updates the dropdown's visible selection.
+- Preconditions: /dropdown page is loaded, dropdown visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dropdown.
+    2. Click the dropdown.
+    3. Select “Option 2”.
+- Expected Result:
+    - The dropdown’s visible selection updates to show “Option 2”.
+
+Test Case ID: TC-017
+- Title: Verify Dynamic Controls Page Rendering
+- Objective: To ensure the page displays descriptive text and at least one dynamically changeable control.
+- Preconditions: User navigates to /dynamic_controls.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dynamic_controls.
+- Expected Result:
+    - The page displays descriptive text explaining that elements are changed asynchronously.
+    - The page displays at least one control (such as a checkbox or input field) that may be dynamically enabled, disabled, added, or removed.
+
+Test Case ID: TC-018
+- Title: Verify Dynamic Loading Examples Overview Page
+- Objective: To ensure the dynamic loading overview page presents two example links/sections.
+- Preconditions: User navigates to /dynamic_loading.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dynamic_loading.
+- Expected Result:
+    - The page displays heading “Dynamically Loaded Page Elements”.
+    - The page provides two example links or sections: “Example 1: Element on page that is hidden” and “Example 2: Element rendered after the fact”.
+
+Test Case ID: TC-019
+- Title: Verify File Uploader Rendering
+- Objective: To ensure the file uploader page displays the heading, file input control, and upload button.
+- Preconditions: User navigates to /upload.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/upload.
+- Expected Result:
+    - The page displays heading “File Uploader”.
+    - The page displays a file input control.
+    - The page displays an “Upload” button.
+    - The page may present a drag-and-drop area.
+
+Test Case ID: TC-020
+- Title: Successful File Upload
+- Objective: To verify that a selected file can be uploaded and a confirmation is displayed.
+- Preconditions: /upload page is loaded, a file has been selected.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/upload.
+    2. Select a file using the file input.
+    3. Click the “Upload” button.
+- Expected Result:
+    - The system accepts the selected file.
+    - The page updates to reflect that the file has been uploaded (confirmation text behavior inferred).
+
+Test Case ID: TC-021
+- Title: File Upload - No File Selected (Negative Case)
+- Objective: To verify browser default behavior when attempting to upload without selecting a file.
+- Preconditions: /upload page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/upload.
+    2. Click the “Upload” button without selecting a file.
+- Expected Result:
+    - Browser default file input behavior applies (e.g., prompt to select a file or prevention of submission). No custom application error message is expected.
+
+Test Case ID: TC-022
+- Title: Verify JavaScript Alerts Page Rendering
+- Objective: To ensure the page displays the heading, three buttons for different alert types, and a result label.
+- Preconditions: User navigates to /javascript_alerts.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts.
+- Expected Result:
+    - The page displays heading “JavaScript Alerts”.
+    - The page displays three clickable controls labeled “Click for JS Alert”, “Click for JS Confirm”, and “Click for JS Prompt”.
+    - The page displays a “Result:” label.
+
+Test Case ID: TC-023
+- Title: Trigger Basic JavaScript Alert
+- Objective: To verify that clicking "Click for JS Alert" displays a JavaScript alert dialog.
+- Preconditions: /javascript_alerts page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts.
+    2. Click the “Click for JS Alert” button.
+- Expected Result:
+    - The browser displays a JavaScript alert dialog.
+
+Test Case ID: TC-024
+- Title: Trigger JavaScript Confirm Dialog
+- Objective: To verify that clicking "Click for JS Confirm" displays a JavaScript confirm dialog.
+- Preconditions: /javascript_alerts page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts.
+    2. Click the “Click for JS Confirm” button.
+- Expected Result:
+    - The browser displays a JavaScript confirm dialog.
+
+Test Case ID: TC-025
+- Title: Trigger JavaScript Prompt Dialog
+- Objective: To verify that clicking "Click for JS Prompt" displays a JavaScript prompt dialog.
+- Preconditions: /javascript_alerts page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts.
+    2. Click the “Click for JS Prompt” button.
+- Expected Result:
+    - The browser displays a JavaScript prompt dialog.
+
+Test Case ID: TC-026
+- Title: Dismiss JS Confirm Dialog (Negative Case)
+- Objective: To verify that dismissing the JS confirm dialog (e.g., by clicking Cancel) does not break the page.
+- Preconditions: /javascript_alerts page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts.
+    2. Click "Click for JS Confirm".
+    3. Dismiss the confirm dialog (e.g., click 'Cancel').
+- Expected Result:
+    - The "Result:" area updates to reflect the cancellation.
+    - No script errors occur, and the page remains functional.
+
+Test Case ID: TC-027
+- Title: Dismiss JS Prompt Dialog Without Entry (Negative Case)
+- Objective: To verify that dismissing the JS prompt dialog without entering text does not break the page.
+- Preconditions: /javascript_alerts page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts.
+    2. Click "Click for JS Prompt".
+    3. Dismiss the prompt dialog without entering text (e.g., click 'Cancel').
+- Expected Result:
+    - The "Result:" area updates to reflect the cancellation/empty entry.
+    - No script errors occur, and the page remains functional.
+
+Test Case ID: TC-028
+- Title: Multiple Rapid Clicks on Alert Buttons (Edge Case)
+- Objective: To verify that multiple rapid clicks on alert buttons do not break the page.
+- Preconditions: /javascript_alerts page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_alerts.
+    2. Rapidly click "Click for JS Alert" multiple times.
+    3. Dismiss each alert as it appears.
+- Expected Result:
+    - Repeated alert dialogs appear sequentially.
+    - The page remains functional after dismissing all alerts.
+
+Test Case ID: TC-029
+- Title: Verify Drag and Drop Example Rendering
+- Objective: To ensure the page includes a region visually suggesting drag-and-drop functionality.
+- Preconditions: User navigates to /drag_and_drop.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/drag_and_drop.
+- Expected Result:
+    - The page includes a region that visually suggests drag-and-drop functionality (e.g., two boxes labeled A and B).
+
+Test Case ID: TC-030
+- Title: Verify Data Tables Rendering
+- Objective: To ensure two table examples with specific headers and rows are displayed.
+- Preconditions: User navigates to /tables.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/tables.
+- Expected Result:
+    - The page displays heading “Data Tables”.
+    - The page describes “Example 1” and “Example 2”.
+    - Each example renders a table with column headers: “Last Name”, “First Name”, “Due”, “Web Site”, “Action”.
+    - Each table includes at least the rows shown in the HTML snippet (e.g., Smith, Bach, Doe, Conway).
+
+Test Case ID: TC-031
+- Title: Verify Row Actions Representation in Data Tables
+- Objective: To ensure each table row includes “edit” and “delete” actions in the Action column.
+- Preconditions: /tables page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/tables.
+    2. View any table row in Example 1.
+- Expected Result:
+    - Each row in Example 1 includes an “edit” and a “delete” action in the Action column.
+
+Test Case ID: TC-032
+- Title: Verify Row Actions Representation in Data Tables (Example 2)
+- Objective: To ensure each table row in Example 2 includes “edit” and “delete” actions in the Action column.
+- Preconditions: /tables page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/tables.
+    2. View any table row in Example 2.
+- Expected Result:
+    - Each row in Example 2 includes an “edit” and a “delete” action in the Action column.
+
+Test Case ID: TC-033
+- Title: Verify Notification Message Rendering
+- Objective: To ensure a notification message is displayed above the heading on page load.
+- Preconditions: User navigates to /notification_message_rendered.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/notification_message_rendered.
+- Expected Result:
+    - The page displays heading “Notification Message”.
+    - The page displays a notification message above the heading (e.g., “Action successful” or “Action unsuccessful, please try again”).
+
+Test Case ID: TC-034
+- Title: Load New Notification Message
+- Objective: To verify that clicking the link loads a new (potentially different) notification message.
+- Preconditions: /notification_message_rendered page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/notification_message_rendered.
+    2. Click the link labeled “Click here to load a new message.”
+- Expected Result:
+    - A new notification message is displayed (text potentially different from the previous message).
+    - The site does not crash or produce visible runtime errors.
+
+Test Case ID: TC-035
+- Title: Load Multiple New Notification Messages (Positive Test)
+- Objective: To ensure that multiple clicks on the "load new message" link continue to display new messages without errors.
+- Preconditions: /notification_message_rendered is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/notification_message_rendered.
+    2. Click the "Click here to load a new message." link three times.
+- Expected Result:
+    - A new notification message is displayed after each click.
+    - The message content may vary.
+    - The site remains functional and does not crash.
+
+Test Case ID: TC-036
+- Title: Verify Entry Ad Display on First Load
+- Objective: To ensure an advertisement modal is automatically displayed when the page loads for the first time.
+- Preconditions: User navigates to /entry_ad for the first time or when the ad is enabled.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/entry_ad.
+- Expected Result:
+    - An advertisement (modal or overlay) is displayed on the page.
+    - The ad is clearly distinguishable from the background content.
+
+Test Case ID: TC-037
+- Title: Close Entry Ad and Prevent Reappearance
+- Objective: To verify that closing the ad suppresses it on subsequent page loads.
+- Preconditions: Ad is visible on /entry_ad.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/entry_ad.
+    2. Click the “Close” control associated with the ad.
+    3. Refresh the page or revisit https://the-internet.herokuapp.com/entry_ad.
+- Expected Result:
+    - The ad is dismissed from view after clicking “Close”.
+    - On subsequent page loads, the ad does not appear.
+
+Test Case ID: TC-038
+- Title: Re-enable Entry Ad
+- Objective: To verify that the ad can be re-enabled after being closed.
+- Preconditions: Ad has been previously closed and is not currently shown.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/entry_ad (ensure ad is not visible).
+    2. Click the link labeled “click here” associated with “To re-enable it, click here.”
+    3. Refresh the page or revisit https://the-internet.herokuapp.com/entry_ad.
+- Expected Result:
+    - The ad is displayed on page load after re-enabling.
+
+Test Case ID: TC-039
+- Title: Verify Random Typo Behavior
+- Objective: To observe the random inclusion or exclusion of a typo in the displayed text.
+- Preconditions: User navigates to /typos.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/typos.
+    2. Observe the descriptive text.
+    3. Refresh the page multiple times.
+- Expected Result:
+    - The page displays descriptive text explaining that a typo may appear randomly.
+    - On some page loads, at least one word or punctuation is incorrect (e.g., “won,t”).
+    - On other loads, the text renders without such a typo.
+
+Test Case ID: TC-040
+- Title: Typo Presence Verification (Edge Case)
+- Objective: To verify that a typo *can* be present after multiple refreshes, without asserting it on every load.
+- Preconditions: User navigates to /typos.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/typos.
+    2. Refresh the page up to 5 times.
+    3. On each refresh, check if a typo is present in the specified text.
+- Expected Result:
+    - A typo (e.g., "won,t" instead of "won't") is observed in the text on at least one of the page loads, demonstrating the random behavior.
+
+Test Case ID: TC-041
+- Title: Typo Absence Verification (Edge Case)
+- Objective: To verify that the text can be displayed correctly (without a typo) after multiple refreshes.
+- Preconditions: User navigates to /typos.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/typos.
+    2. Refresh the page up to 5 times.
+    3. On each refresh, check if the text is displayed correctly without a typo.
+- Expected Result:
+    - The text without a typo (e.g., "won't") is observed on at least one of the page loads, demonstrating the random behavior.
+
+Test Case ID: TC-042
+- Title: Verify Add Element Button Rendering
+- Objective: To ensure the “Add Element” button is rendered on the page.
+- Preconditions: User navigates to /add_remove_elements/.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
+- Expected Result:
+    - The page displays heading “Add/Remove Elements”.
+    - The page displays a button labeled “Add Element”.
+
+Test Case ID: TC-043
+- Title: Add Single Element
+- Objective: To verify that clicking “Add Element” adds a new UI element to the page.
+- Preconditions: /add_remove_elements/ page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
+    2. Click “Add Element”.
+- Expected Result:
+    - A new button or UI element (e.g., a “Delete” button) is added to the page.
+
+Test Case ID: TC-044
+- Title: Add Multiple Elements
+- Objective: To verify that clicking “Add Element” multiple times adds multiple new UI elements.
+- Preconditions: /add_remove_elements/ page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
+    2. Click “Add Element” three times.
+- Expected Result:
+    - Three new buttons or UI elements (e.g., “Delete” buttons) are added to the page.
+    - The system allows multiple additions without errors.
+
+Test Case ID: TC-045
+- Title: Remove Single Added Element
+- Objective: To verify that clicking a dynamically added element’s control removes it from the DOM.
+- Preconditions: At least one dynamically added element is present.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
+    2. Click “Add Element” to add a new element.
+    3. Click the “Delete” button (or equivalent control) of the newly added element.
+- Expected Result:
+    - The clicked element is removed from the DOM and is no longer visible.
+
+Test Case ID: TC-046
+- Title: Remove Multiple Added Elements
+- Objective: To verify that multiple dynamically added elements can be removed individually.
+- Preconditions: Multiple dynamically added elements are present.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
+    2. Click “Add Element” three times to add three new elements.
+    3. Click the “Delete” button of the first added element.
+    4. Click the “Delete” button of the second added element.
+    5. Click the “Delete” button of the third added element.
+- Expected Result:
+    - Each clicked element is removed from the DOM and is no longer visible, one by one.
+
+Test Case ID: TC-047
+- Title: Verify Element Disappearance/Reappearance Across Loads (Presence)
+- Objective: To observe that certain page elements *can* be visible on some page loads.
+- Preconditions: User navigates to /disappearing_elements.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/disappearing_elements.
+    2. Refresh the page multiple times (e.g., up to 5 times).
+    3. On each refresh, check for the presence of elements that are known to disappear/reappear (e.g., a specific menu item).
+- Expected Result:
+    - The page displays descriptive text explaining elements may disappear/reappear.
+    - On at least one of the page loads, the target elements (e.g., specific menu items) are visible.
+
+Test Case ID: TC-048
+- Title: Verify Element Disappearance/Reappearance Across Loads (Absence)
+- Objective: To observe that certain page elements *can* be absent on some page loads.
+- Preconditions: User navigates to /disappearing_elements.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/disappearing_elements.
+    2. Refresh the page multiple times (e.g., up to 5 times).
+    3. On each refresh, check for the absence of elements that are known to disappear/reappear (e.g., a specific menu item).
+- Expected Result:
+    - The page displays descriptive text explaining elements may disappear/reappear.
+    - On at least one of the page loads, the target elements (e.g., specific menu items) are not present.
+
+Test Case ID: TC-049
+- Title: Verify Hover Targets Rendering
+- Objective: To ensure multiple user images are displayed with hidden details initially.
+- Preconditions: User navigates to /hovers.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/hovers.
+- Expected Result:
+    - The page displays a heading “Hovers”.
+    - The page displays at least three user images.
+    - Each user image is associated with a set of hidden details (name: userX, "View profile" link).
+    - On initial load, details are hidden.
+
+Test Case ID: TC-050
+- Title: Hover to Reveal User 1 Details
+- Objective: To verify that hovering over User 1's image reveals their details.
+- Preconditions: /hovers page is loaded, images visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/hovers.
+    2. Move the mouse pointer over the first user image.
+- Expected Result:
+    - While hovering, "name: user1" and the "View profile" link are visible.
+    - When the mouse leaves the image area, the details are hidden again.
+
+Test Case ID: TC-051
+- Title: Hover to Reveal User 2 Details
+- Objective: To verify that hovering over User 2's image reveals their details.
+- Preconditions: /hovers page is loaded, images visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/hovers.
+    2. Move the mouse pointer over the second user image.
+- Expected Result:
+    - While hovering, "name: user2" and the "View profile" link are visible.
+    - When the mouse leaves the image area, the details are hidden again.
+
+Test Case ID: TC-052
+- Title: Hover to Reveal User 3 Details
+- Objective: To verify that hovering over User 3's image reveals their details.
+- Preconditions: /hovers page is loaded, images visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/hovers.
+    2. Move the mouse pointer over the third user image.
+- Expected Result:
+    - While hovering, "name: user3" and the "View profile" link are visible.
+    - When the mouse leaves the image area, the details are hidden again.
+
+Test Case ID: TC-053
+- Title: Hover Behavior on Non-Image Area (Edge Case)
+- Objective: To verify that hovering over an area *not* associated with an image does not reveal user details.
+- Preconditions: /hovers page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/hovers.
+    2. Move the mouse pointer to an empty space on the page, away from the user images.
+- Expected Result:
+    - No user details (name or "View profile" link) are revealed.
+
+Test Case ID: TC-054
+- Title: Verify A/B Test Page Description
+- Objective: To ensure the A/B Test page describes A/B testing.
+- Preconditions: User navigates to /abtest.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/abtest.
+- Expected Result:
+    - The page contains text describing A/B testing or split testing.
+    - The page content may vary, but the heading “A/B Test Variation 1” or “No A/B Test” (or similar) is present.
+
+Test Case ID: TC-055
+- Title: Verify Dynamic Content on Refresh
+- Objective: To ensure text and images change on each page refresh.
+- Preconditions: User navigates to /dynamic_content.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dynamic_content.
+    2. Note the current text and images.
+    3. Refresh the page.
+    4. Note the new text and images.
+- Expected Result:
+    - The page loads new text and images on refresh, demonstrating changing content.
+
+Test Case ID: TC-056
+- Title: Verify Dynamic Content with Static Parameter
+- Objective: To ensure content becomes static when `?with_content=static` is appended to the URL.
+- Preconditions: User navigates to /dynamic_content.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dynamic_content?with_content=static.
+    2. Note the current text and images.
+    3. Refresh the page.
+    4. Note the new text and images.
+- Expected Result:
+    - Some of the content remains static across refreshes.
+
+Test Case ID: TC-057
+- Title: Verify Dynamic Content with "click here" for Static Content
+- Objective: To ensure content becomes static when the "click here" link is used.
+- Preconditions: User navigates to /dynamic_content.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dynamic_content.
+    2. Click the "click here" link to load new content.
+    3. Note the content.
+    4. Refresh the page.
+    5. Note the new content.
+- Expected Result:
+    - After clicking "click here", some content becomes static and does not change on subsequent refreshes.
+
+Test Case ID: TC-058
+- Title: Dynamic Content - Randomness of content change (Edge Case)
+- Objective: To acknowledge that exact content changes are non-deterministic and tests should not assert specific new content unless static parameter is used.
+- Preconditions: User navigates to /dynamic_content.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/dynamic_content.
+    2. Refresh the page multiple times.
+- Expected Result:
+    - The text and images change on each page refresh, but the specific content of these changes is not guaranteed to be any particular value, confirming its dynamic nature.
+
+Test Case ID: TC-059
+- Title: Verify Status Codes Page Content
+- Objective: To ensure the Status Codes page explains HTTP status codes and lists standard codes.
+- Preconditions: User navigates to /status_codes.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/status_codes.
+- Expected Result:
+    - The page explains HTTP status codes.
+    - The page lists standard codes (Success, Redirection, Client Error, Server Error).
+    - A link to a complete list of status codes is present.
+
+Test Case ID: TC-060
+- Title: Verify Inputs Page Rendering
+- Objective: To ensure a numeric input field labeled “Number” is rendered.
+- Preconditions: User navigates to /inputs.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/inputs.
+- Expected Result:
+    - The page renders a numeric input field labeled “Number”.
+
+Test Case ID: TC-061
+- Title: Verify Numeric Input Field Accepts Numbers
+- Objective: To ensure the numeric input field accepts numeric entry.
+- Preconditions: /inputs page is loaded, input field is visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/inputs.
+    2. Enter "123" into the input field.
+- Expected Result:
+    - The input field displays "123".
+
+Test Case ID: TC-062
+- Title: Verify Numeric Input Field Accepts Up/Down Arrows
+- Objective: To ensure the numeric input field accepts up/down arrow key presses to change the value.
+- Preconditions: /inputs page is loaded, input field is visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/inputs.
+    2. Click on the input field.
+    3. Press the "Arrow Up" key.
+- Expected Result:
+    - The value in the input field increments by 1.
+
+Test Case ID: TC-063
+- Title: Verify Numeric Input Field Rejects Non-Numeric Characters (Edge Case)
+- Objective: To observe the browser's default behavior when non-numeric characters are entered into the numeric input field.
+- Preconditions: /inputs page is loaded, input field is visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/inputs.
+    2. Attempt to enter "abc" into the input field.
+- Expected Result:
+    - The input field either prevents the entry of non-numeric characters or ignores them, displaying only valid numeric input (browser default behavior). The page should not break.
+
+Test Case ID: TC-064
+- Title: Verify Horizontal Slider Rendering
+- Objective: To ensure a horizontal slider control and an associated value indicator are shown.
+- Preconditions: User navigates to /horizontal_slider.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/horizontal_slider.
+- Expected Result:
+    - The page shows a horizontal slider control.
+    - An associated value indicator is displayed to the right of the slider.
+
+Test Case ID: TC-065
+- Title: Verify Slider Value Updates with Keyboard Arrows
+- Objective: To ensure the displayed value updates when the slider is moved using keyboard arrows.
+- Preconditions: /horizontal_slider page is loaded, slider visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/horizontal_slider.
+    2. Click on the slider to focus it.
+    3. Press the "Arrow Right" key.
+- Expected Result:
+    - The value displayed to the right of the slider increments.
+
+Test Case ID: TC-066
+- Title: Verify Slider Value Updates with Mouse Drag
+- Objective: To ensure the displayed value updates when the slider is moved using mouse drag.
+- Preconditions: /horizontal_slider page is loaded, slider visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/horizontal_slider.
+    2. Drag the slider handle to a different position.
+- Expected Result:
+    - The value displayed to the right of the slider updates to reflect the new position.
+
+Test Case ID: TC-067
+- Title: Horizontal Slider - Movement Beyond Extremes (Edge Case)
+- Objective: To verify that repeated movement beyond the minimum or maximum values clamps the slider value.
+- Preconditions: /horizontal_slider page is loaded, slider visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/horizontal_slider.
+    2. Move the slider to its minimum value (e.g., 0).
+    3. Attempt to move the slider further left (e.g., press "Arrow Left" multiple times).
+- Expected Result:
+    - The value displayed to the right of the slider remains at its minimum value (e.g., 0).
+    - Repeat for maximum value (e.g., 5).
+
+Test Case ID: TC-068
+- Title: Verify Custom Context Menu Trigger
+- Objective: To ensure right-clicking the specified box area triggers a custom context menu item.
+- Preconditions: User navigates to /context_menu.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/context_menu.
+    2. Right-click within the designated box area.
+- Expected Result:
+    - A custom context menu appears, containing an item called “the-internet”.
+
+Test Case ID: TC-069
+- Title: Verify JavaScript Alert from Custom Context Menu
+- Objective: To ensure selecting “the-internet” context menu item triggers a JavaScript alert.
+- Preconditions: Custom context menu is open with “the-internet” item visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/context_menu.
+    2. Right-click within the designated box area.
+    3. Select the “the-internet” item from the custom context menu.
+- Expected Result:
+    - A JavaScript alert dialog is triggered.
+
+Test Case ID: TC-070
+- Title: Context Menu - Right-click Outside Box (Edge Case)
+- Objective: To verify that right-clicking outside the specified box displays only the default browser context menu.
+- Preconditions: /context_menu page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/context_menu.
+    2. Right-click on an area of the page outside the designated box.
+- Expected Result:
+    - The default browser context menu is displayed.
+    - The custom “the-internet” item is not present.
+
+Test Case ID: TC-071
+- Title: Context Menu - Ignoring Triggered Alert (Negative Case)
+- Objective: To verify that ignoring the alert triggered by the context menu selection (e.g., not dismissing it immediately) does not break the page functionality after dismissal.
+- Preconditions: /context_menu page is loaded, and the JS alert has been triggered.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/context_menu.
+    2. Right-click within the box and select "the-internet" to trigger the alert.
+    3. Leave the alert open for a few seconds.
+    4. Dismiss the alert (e.g., click 'OK').
+    5. Attempt to interact with other elements on the page (e.g., right-click again).
+- Expected Result:
+    - The page remains functional after the alert is dismissed. No critical JS errors prevent further interaction.
+
+Test Case ID: TC-072
+- Title: Verify Challenging DOM Table Rendering
+- Objective: To ensure the challenging DOM page displays a table with specific headers and rows.
+- Preconditions: User navigates to /challenging_dom.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/challenging_dom.
+- Expected Result:
+    - The page displays a table with headers: “Lorem”, “Ipsum”, “Dolor”, “Sit”, “Amet”, “Diceret”, “Action”.
+    - The table contains multiple rows with numbered values (e.g., Iuvaret0, Iuvaret1).
+    - Each row includes “edit delete” actions.
+
+Test Case ID: TC-073
+- Title: Verify Challenging DOM Description
+- Objective: To ensure the page describes the intentional difficulty of locators.
+- Preconditions: User navigates to /challenging_dom.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/challenging_dom.
+- Expected Result:
+    - The page contains text describing that locators are intentionally difficult (e.g., unique IDs, no helpful locators, canvas element).
+
+Test Case ID: TC-074
+- Title: Verify Exit Intent Modal Display
+- Objective: To ensure a modal window is displayed when the mouse moves out of the viewport.
+- Preconditions: User navigates to /exit_intent.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/exit_intent.
+    2. Move the mouse pointer out of the browser's viewport (e.g., to the browser's title bar or outside the window).
+- Expected Result:
+    - A modal window encouraging user action (e.g., sign up) is displayed.
+
+Test Case ID: TC-075
+- Title: Verify Exit Intent Modal Dismissal
+- Objective: To ensure the modal can be dismissed using its “Close” control.
+- Preconditions: Exit intent modal is displayed.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/exit_intent.
+    2. Trigger the exit intent modal (as in TC-074).
+    3. Click the “Close” control within the modal.
+- Expected Result:
+    - The modal window is dismissed.
+
+Test Case ID: TC-076
+- Title: Verify JQuery UI Menu Rendering
+- Objective: To ensure a JQuery UI menu demonstrating nested menu items is displayed.
+- Preconditions: User navigates to /jqueryui/menu.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/jqueryui/menu.
+- Expected Result:
+    - The page displays a JQuery UI menu.
+    - The menu demonstrates nested menu items.
+
+Test Case ID: TC-077
+- Title: Verify JQuery UI Menu Hover Behavior
+- Objective: To ensure nested menu items are controlled by hover/mouse actions.
+- Preconditions: /jqueryui/menu page is loaded, menu visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/jqueryui/menu.
+    2. Hover over a top-level menu item that has nested items (e.g., "Enabled").
+- Expected Result:
+    - The nested menu items become visible on hover.
+    - When the mouse leaves the area, the nested items become hidden.
+
+Test Case ID: TC-078
+- Title: Verify JQuery UI Menu Description
+- Objective: To ensure the page explains JQuery control over element visibility.
+- Preconditions: User navigates to /jqueryui/menu.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/jqueryui/menu.
+- Expected Result:
+    - The page contains descriptive text explaining that visibility of elements is controlled by JQuery and may not be obvious from HTML alone.
+
+Test Case ID: TC-079
+- Title: Verify JavaScript Error on Load
+- Objective: To ensure the page triggers a JavaScript error on the onload event.
+- Preconditions: User navigates to /javascript_error.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_error.
+    2. Open the browser's developer console.
+- Expected Result:
+    - The browser's developer console shows a JavaScript error triggered on the onload event.
+
+Test Case ID: TC-080
+- Title: Verify JavaScript Error Page Description
+- Objective: To ensure the page describes the implications of the JavaScript error.
+- Preconditions: User navigates to /javascript_error.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_error.
+- Expected Result:
+    - The page describes that this can be a problem for normal JavaScript injection techniques.
+
+Test Case ID: TC-081
+- Title: JavaScript Error - Page Accessibility (Edge Case)
+- Objective: To verify that despite the intentional JS error, the page remains at least partially accessible for inspection.
+- Preconditions: User navigates to /javascript_error.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/javascript_error.
+    2. Observe the page content and attempt to interact with any available elements (if any).
+- Expected Result:
+    - The page content is visible and the page is at least partially accessible, allowing for inspection of the error and other elements, even if some functionality is broken by the error.
+
+Test Case ID: TC-082
+- Title: Verify Large & Deep DOM Rendering
+- Objective: To ensure the page presents a deeply nested DOM structure with specific headings and a large tabular layout.
+- Preconditions: User navigates to /large.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/large.
+- Expected Result:
+    - The page presents a deeply nested DOM structure.
+    - Headings “No Siblings” and “Siblings” are present.
+    - A large tabular layout with hundreds of cells marked by level and index (e.g., 1.1, 1.2, … 50.50) is displayed.
+
+Test Case ID: TC-083
+- Title: Verify Large & Deep DOM Description
+- Objective: To ensure the page describes its purpose for demonstrating rendering and performance issues.
+- Preconditions: User navigates to /large.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/large.
+- Expected Result:
+    - The page describes that this layout is used to demonstrate rendering and test performance issues when DOMs are large.
+
+Test Case ID: TC-084
+- Title: Large & Deep DOM - Responsiveness and Performance (Edge Case)
+- Objective: To ensure the page remains responsive and no critical JS errors occur despite a large DOM.
+- Preconditions: User navigates to /large.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/large.
+    2. Scroll through the page content.
+    3. Attempt basic interactions (e.g., select text).
+- Expected Result:
+    - The page remains responsive during scrolling and interaction.
+    - No critical JavaScript errors occur that prevent basic page functionality or rendering.
+
+Test Case ID: TC-085
+- Title: Verify Infinite Scroll Functionality
+- Objective: To ensure scrolling down loads additional content blocks.
+- Preconditions: User navigates to /infinite_scroll.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/infinite_scroll.
+    2. Scroll down the page.
+- Expected Result:
+    - Additional content blocks are loaded as the user scrolls down, demonstrating infinite scrolling.
+
+Test Case ID: TC-086
+- Title: Verify Infinite Scroll "next page" Text
+- Objective: To ensure the page contains a link or text “next page”.
+- Preconditions: User navigates to /infinite_scroll.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/infinite_scroll.
+- Expected Result:
+    - The page contains a link or text explicitly stating “next page”.
+
+Test Case ID: TC-087
+- Title: Infinite Scroll - Scrolling Beyond Available Content (Negative Case)
+- Objective: To verify that scrolling beyond available dynamically loaded content gracefully stops adding new sections without error.
+- Preconditions: /infinite_scroll page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/infinite_scroll.
+    2. Scroll down repeatedly until no more content appears to be loading.
+- Expected Result:
+    - The page gracefully stops adding new sections.
+    - No errors (e.g., JavaScript errors, console errors) occur when scrolling beyond available content.
+
+Test Case ID: TC-088
+- Title: Verify File Downloader Rendering
+- Objective: To ensure a list of files as links is presented under the heading “File Downloader”.
+- Preconditions: User navigates to /download.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/download.
+- Expected Result:
+    - The page displays the heading “File Downloader”.
+    - A list of files is presented as clickable links.
+
+Test Case ID: TC-089
+- Title: Initiate File Download
+- Objective: To verify that clicking a file name link initiates a download.
+- Preconditions: /download page is loaded, file links are visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/download.
+    2. Click on any file name link (e.g., "some-file.txt").
+- Expected Result:
+    - The browser initiates a download of the corresponding file.
+
+Test Case ID: TC-090
+- Title: Verify Forgot Password Form Rendering
+- Objective: To ensure the form with an “E-mail” field and a “Retrieve password” button is displayed.
+- Preconditions: User navigates to /forgot_password.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/forgot_password.
+- Expected Result:
+    - The page displays heading “Forgot Password”.
+    - The page displays a form with an “E-mail” field.
+    - The page displays a “Retrieve password” button.
+
+Test Case ID: TC-091
+- Title: Submit Forgot Password Form with Valid Email
+- Objective: To verify that submitting the form with a valid email attempts password retrieval.
+- Preconditions: /forgot_password page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/forgot_password.
+    2. Enter a valid email address (e.g., "test@example.com") into the “E-mail” field.
+    3. Click the “Retrieve password” button.
+- Expected Result:
+    - The system attempts to retrieve a password for the given email (e.g., a success message or redirection, although specific behavior is not constrained beyond "attempt").
+
+Test Case ID: TC-092
+- Title: Forgot Password - Email Field Left Blank (Edge Case)
+- Objective: To verify behavior when the email field is left blank.
+- Preconditions: /forgot_password page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/forgot_password.
+    2. Leave the “E-mail” field blank.
+    3. Click the “Retrieve password” button.
+- Expected Result:
+    - The application may accept and process the request without specific UI error messages (as explicit validation is not described), or browser-level validation may prevent submission. The page should not crash.
+
+Test Case ID: TC-093
+- Title: Forgot Password - Invalid Email Format (Edge Case)
+- Objective: To verify behavior when an invalid email format is entered.
+- Preconditions: /forgot_password page is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/forgot_password.
+    2. Enter an invalid email address (e.g., "invalid-email") into the “E-mail” field.
+    3. Click the “Retrieve password” button.
+- Expected Result:
+    - The application may accept and process the request without specific UI error messages (as explicit validation is not described), or browser-level validation may prevent submission. The page should not crash.
+
+Test Case ID: TC-094
+- Title: Verify Geolocation Page Rendering
+- Objective: To ensure the page displays the heading “Geolocation” and a “Where am I?” button.
+- Preconditions: User navigates to /geolocation.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/geolocation.
+- Expected Result:
+    - The page displays heading “Geolocation”.
+    - The page displays a button labeled “Where am I?”.
+
+Test Case ID: TC-095
+- Title: Attempt Geolocation Access
+- Objective: To verify that clicking “Where am I?” attempts to access and display user’s location.
+- Preconditions: /geolocation page is loaded, “Where am I?” button visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/geolocation.
+    2. Click the “Where am I?” button.
+- Expected Result:
+    - The browser prompts for location permission.
+    - Upon granting permission, the user’s current latitude and longitude are displayed on the page.
+
+Test Case ID: TC-096
+- Title: Geolocation - User Denies Permission (Negative Case)
+- Objective: To verify that denying location permission is handled gracefully.
+- Preconditions: /geolocation page is loaded, "Where am I?" button visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/geolocation.
+    2. Click the “Where am I?” button.
+    3. Deny the browser's request for location permission.
+- Expected Result:
+    - The page handles the denial gracefully (e.g., displays a message indicating no coordinates available, or simply does not update the fields).
+    - The page does not crash.
+
+Test Case ID: TC-097
+- Title: Geolocation - Services Unavailable (Edge Case)
+- Objective: To verify behavior when location services are temporarily unavailable.
+- Preconditions: /geolocation page is loaded, "Where am I?" button visible. (This scenario might be difficult to simulate in a standard test setup, but the expected outcome can be defined.)
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/geolocation.
+    2. Click the “Where am I?” button.
+    3. (Assume location services are simulated as unavailable or an error is injected).
+- Expected Result:
+    - A message or empty coordinates appear on the page, rather than unhandled errors. The page should not crash.
+
+Test Case ID: TC-098
+- Title: Verify Floating Menu Rendering
+- Objective: To ensure a floating menu is displayed with long scrollable content.
+- Preconditions: User navigates to /floating_menu.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/floating_menu.
+- Expected Result:
+    - The page shows a floating menu.
+    - The main content consists of multiple long paragraphs of placeholder Latin text, allowing for scrolling.
+
+Test Case ID: TC-099
+- Title: Verify Floating Menu Stays Visible on Scroll
+- Objective: To ensure the floating menu remains visible while scrolling through content.
+- Preconditions: /floating_menu page is loaded, floating menu and scrollable content visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/floating_menu.
+    2. Scroll down the page significantly.
+- Expected Result:
+    - The floating menu remains visible in the viewport as the user scrolls.
+
+Test Case ID: TC-100
+- Title: Floating Menu - Fast Scrolling (Edge Case)
+- Objective: To verify that very fast scrolling does not detach the floating menu or cause flickering.
+- Preconditions: /floating_menu page is loaded, floating menu and scrollable content visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/floating_menu.
+    2. Perform very fast scrolling (e.g., using scroll wheel or page down key rapidly).
+- Expected Result:
+    - The floating menu remains attached to its expected position (e.g., top of viewport) without detachment or noticeable flickering.
+
+Test Case ID: TC-101
+- Title: Verify Shadow DOM Content Rendering
+- Objective: To ensure the page demonstrates shadow DOM usage with specific visible text.
+- Preconditions: User navigates to /shadowdom.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/shadowdom.
+- Expected Result:
+    - The page displays text “My default text”.
+    - The page displays repeated lines like “Let’s have some different text! In a list!”.
+
+Test Case ID: TC-102
+- Title: Verify Shadow DOM Encapsulation (Conceptual)
+- Objective: To conceptually acknowledge that some content is in shadow DOM and not directly accessible via standard DOM queries.
+- Preconditions: User navigates to /shadowdom.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/shadowdom.
+    2. (This step is conceptual for an automated test: Attempt a direct DOM query for content known to be in shadow DOM, which should fail).
+- Expected Result:
+    - (Conceptual): Direct DOM queries for content enclosed in shadow DOM (e.g., a specific element within the shadow root) do not find it in the regular document tree, confirming its encapsulation.
+
+Test Case ID: TC-103
+- Title: Verify Frames Page Listing
+- Objective: To ensure the /frames page displays links to “Nested Frames” and “iFrame” examples.
+- Preconditions: User navigates to /frames.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/frames.
+- Expected Result:
+    - The page displays a list of frame-related examples.
+    - The list includes links for “Nested Frames” and “iFrame”.
+
+Test Case ID: TC-104
+- Title: Navigate to Nested Frames
+- Objective: To verify that selecting “Nested Frames” navigates to the nested frames page.
+- Preconditions: /frames page is loaded, “Nested Frames” link visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/frames.
+    2. Click the “Nested Frames” link.
+- Expected Result:
+    - The system navigates to https://the-internet.herokuapp.com/nested_frames.
+    - The /nested_frames page displays multiple frames (top/bottom, left/right).
+
+Test Case ID: TC-105
+- Title: Navigate to iFrame Example
+- Objective: To verify that selecting “iFrame” navigates to a page with an editable rich text area.
+- Preconditions: /frames page is loaded, “iFrame” link visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/frames.
+    2. Click the “iFrame” link.
+- Expected Result:
+    - The system navigates to a page with an editable rich text area (like a WYSIWYG Editor).
+
+Test Case ID: TC-106
+- Title: Verify Windows Page Rendering
+- Objective: To ensure the /windows page displays specific text and a “Click Here” link.
+- Preconditions: User navigates to /windows.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/windows.
+- Expected Result:
+    - The page displays text “Opening a new window”.
+    - The page displays a link labeled “Click Here”.
+
+Test Case ID: TC-107
+- Title: Open New Browser Window/Tab
+- Objective: To verify that clicking “Click Here” opens a new browser window or tab.
+- Preconditions: /windows page is loaded, “Click Here” link visible.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/windows.
+    2. Click the “Click Here” link.
+- Expected Result:
+    - A new browser window or tab is opened.
+
+Test Case ID: TC-108
+- Title: Windows - Pop-up Blockers Enabled (Edge Case)
+- Objective: To verify that the base page still functions without errors if pop-up blockers prevent a new window from opening.
+- Preconditions: /windows page is loaded, pop-up blockers are enabled in the browser.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/windows.
+    2. Click the “Click Here” link.
+- Expected Result:
+    - The new window may not open due to the pop-up blocker.
+    - The base page (https://the-internet.herokuapp.com/windows) remains functional without errors.
+
+Test Case ID: TC-109
+- Title: Verify Shifting Content Page Description
+- Objective: To ensure the page lists examples and describes element shifting.
+- Preconditions: User navigates to /shifting_content.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/shifting_content.
+- Expected Result:
+    - The page lists three examples: “Menu Element”, “An image”, “List”.
+    - The page describes that elements shift a few pixels on each page load.
+
+Test Case ID: TC-110
+- Title: Verify Shifting Content on Reload
+- Objective: To observe slight position changes of elements on page reload.
+- Preconditions: User navigates to /shifting_content.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/shifting_content.
+    2. Note the initial position of a specific element (e.g., a menu item or image).
+    3. Reload the page.
+    4. Note the position of the same element.
+- Expected Result:
+    - The element’s position changes slightly after reload, reflecting subtle rendering shifts.
+
+Test Case ID: TC-111
+- Title: Shifting Content - Robust Locators (Edge Case)
+- Objective: To acknowledge that pixel-level shifts can cause automation failures and locators should be robust.
+- Preconditions: User navigates to /shifting_content.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/shifting_content.
+    2. (Conceptual: Attempt to locate an element using a fragile locator that relies on absolute position).
+- Expected Result:
+    - (Conceptual): A fragile locator that relies on absolute pixel positions may intermittently fail to locate elements due to the intentional shifting. A robust locator (e.g., by text or relative position) should still find the element.
+
+Test Case ID: TC-112
+- Title: File Upload - Large File (Edge Case)
+- Objective: To verify behavior when attempting to upload a large file.
+- Preconditions: /upload is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/upload.
+    2. Attempt to select and upload a very large file (e.g., several GB, if possible to simulate).
+- Expected Result:
+    - The browser or application handles the large file upload gracefully (e.g., progress indicator, timeout, or error message).
+    - The page does not crash.
+
+Test Case ID: TC-113
+- Title: File Upload - Unsupported Format (Edge Case)
+- Objective: To verify behavior when attempting to upload a file with an unsupported format (if any implicit restrictions exist).
+- Preconditions: /upload is loaded.
+- Steps:
+    1. Navigate to https://the-internet.herokuapp.com/upload.
+    2. Attempt to select and upload a file with an unusual or potentially unsupported format (e.g., a `.exe` or `.zip` if only image/text files are expected by some implicit constraint).
+- Expected Result:
+    - The browser or application handles the unsupported file format gracefully (e.g., prevents selection, displays an error message, or proceeds with the upload without issue if no restrictions).
+    - The page does not crash.
